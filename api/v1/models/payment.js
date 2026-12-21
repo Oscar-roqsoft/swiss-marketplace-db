@@ -101,7 +101,7 @@ const PaymentSchema = new mongoose.Schema({
 
 PaymentSchema.pre('save', function (next) {
   this.updatedAt = new Date()
-  next()
+ 
 })
 
 module.exports = mongoose.model('Payment', PaymentSchema)

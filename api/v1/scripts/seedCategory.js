@@ -1,56 +1,68 @@
-// scripts/seedCategory.js
+
+// scripts/seedFashionCategory.js
+
 require('dotenv').config()
 const mongoose = require('mongoose')
-const Category = require('../app/v1/models/category')
+const Category = require('../models/category')
 
 /**
- * Creates (or updates) the "Electronics" category.
+ * Creates (or updates) the "Fashion" category.
  *
- * Run:  node scripts/seedCategory.js
+ * Run: node scripts/seedFashionCategory.js
  */
-const seedElectronicsCategory = async () => {
+
+const seedFashionCategory = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI)
     console.log('✓ MongoDB connected')
 
-    const slug = 'electronics'
+    const slug = 'fashion'
 
-    // Check if already exists
+    // Check if category already exists
     const existing = await Category.findOne({ slug })
 
     if (existing) {
       console.log(`Category "${slug}" already exists — updating fields`)
-      existing.name = 'Electronics'
-      existing.tagline = 'Tech, audio, and gadgets'
-      existing.icon = 'laptop'
-      existing.image = '/electronics.png'
-      existing.order = 1
+
+      existing.name = 'Fashion'
+      existing.tagline = 'Clothing, shoes, bags, and accessories'
+      existing.icon = 'shirt'
+      existing.image = 'https://res.cloudinary.com/dpehz96bs/image/upload/v1797830637/fashion_v1mebh.png' // Replace with your image path
+      existing.order = 2
       existing.isActive = true
+
       await existing.save()
-      console.log('✓ Category updated:', existing._id.toString())
+
+      console.log('✓ Fashion category updated:', existing._id.toString())
+
     } else {
       const category = await Category.create({
-        slug,
-        name: 'Electronics',
-        tagline: 'Tech, audio, and gadgets',
-        icon: 'laptop',
-        image: 'https://res.cloudinary.com/dpehz96bs/image/upload/v1797792511/electronics_lrdy2h.png',
-        order: 1,
+        slug: 'fashion',
+        name: 'Fashion',
+        tagline: 'Clothing, shoes, bags, and accessories',
+        icon: 'shirt',
+        image: 'https://res.cloudinary.com/dpehz96bs/image/upload/v1797830637/fashion_v1mebh.png', // Replace with your image path
+        order: 2,
         isActive: true,
       })
-      console.log('✓ Category created:', category._id.toString())
+
+      console.log('✓ Fashion category created:', category._id.toString())
       console.log('  → slug:', category.slug)
       console.log('  → name:', category.name)
+      console.log('  → image:', category.image)
     }
 
     await mongoose.disconnect()
     console.log('✓ Done')
+
     process.exit(0)
+
   } catch (error) {
-    console.error('✗ Seed category error:', error.message)
+    console.error('✗ Seed fashion category error:', error.message)
+
     await mongoose.disconnect()
     process.exit(1)
   }
 }
 
-seedElectronicsCategory()
+seedFashionCategory()

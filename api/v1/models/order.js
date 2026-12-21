@@ -103,7 +103,7 @@ const OrderSchema = new mongoose.Schema({
 
 OrderSchema.pre('save', function (next) {
   this.updatedAt = new Date()
-  next()
+//   next()
 })
 
 OrderSchema.methods.toAPI = function () {

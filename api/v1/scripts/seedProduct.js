@@ -51,7 +51,7 @@ const seedSpeakerProduct = async () => {
         { value: 'blue',  label: 'Ocean Blue',     color: '#1E3A8A' },
       ]
       existing.sizes = []
-      existing.isNew = true
+      existing.isLatest = true
       existing.isBestSeller = false
       existing.isDeal = true
       existing.isActive = true
@@ -79,7 +79,7 @@ const seedSpeakerProduct = async () => {
           { value: 'blue',  label: 'Ocean Blue',     color: '#1E3A8A' },
         ],
         sizes: [],
-        isNew: true,
+        isLatest: true,
         isBestSeller: true,
         isDeal: true,
         isActive: true,

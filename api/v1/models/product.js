@@ -81,7 +81,7 @@ const ProductSchema = new mongoose.Schema({
   ],
 
   // ─── Flags ───────────────────────────────────────────────
-  isNew:        { type: Boolean, default: false, index: true },
+  isLatest:        { type: Boolean, default: false, index: true },
   isBestSeller: { type: Boolean, default: false, index: true },
   isDeal:       { type: Boolean, default: false, index: true },
   isActive:     { type: Boolean, default: true,  index: true },
@@ -140,7 +140,7 @@ ProductSchema.methods.toAPI = function () {
     images: this.images || [],
     colors: this.colors || [],
     sizes: this.sizes || [],
-    isNew: this.isNew,
+    isLatest: this.isLatest,
     isBestSeller: this.isBestSeller,
     isDeal: this.isDeal,
     rating: this.rating,

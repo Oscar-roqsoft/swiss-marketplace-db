@@ -22,7 +22,7 @@ const {
 |   - minPrice, maxPrice
 |   - minRating
 |   - inStock        (true|false)
-|   - isNew, isBestSeller, isDeal
+|   - isLatest, isBestSeller, isDeal
 |   - sort           (featured|price-asc|price-desc|rating|newest)
 |   - page, limit
 */
@@ -35,7 +35,7 @@ const getAllProducts = async (req, res) => {
       maxPrice,
       minRating,
       inStock,
-      isNew,
+      isLatest,
       isBestSeller,
       isDeal,
       sort = 'featured',
@@ -71,7 +71,7 @@ const getAllProducts = async (req, res) => {
     if (inStock === 'true') filter.stock = { $gt: 0 }
     if (inStock === 'false') filter.stock = 0
 
-    if (isNew === 'true') filter.isNew = true
+    if (isLatest === 'true') filter.isLatest = true
     if (isBestSeller === 'true') filter.isBestSeller = true
     if (isDeal === 'true') filter.isDeal = true
 
@@ -247,7 +247,7 @@ const createProduct = async (req, res) => {
       images,
       colors,
       sizes,
-      isNew,
+      isLatest,
       isBestSeller,
       isDeal,
     } = req.body
@@ -277,7 +277,7 @@ const createProduct = async (req, res) => {
       images: images || [],
       colors: colors || [],
       sizes: sizes || [],
-      isNew: !!isNew,
+      isLatest: !!isLatest,
       isBestSeller: !!isBestSeller,
       isDeal: !!isDeal,
       isActive: true,
@@ -312,7 +312,7 @@ const updateProduct = async (req, res) => {
     const allowed = [
       'name', 'description', 'badge', 'brand', 'category',
       'price', 'oldPrice', 'stock', 'image', 'images',
-      'colors', 'sizes', 'isNew', 'isBestSeller', 'isDeal', 'isActive',
+      'colors', 'sizes', 'isLatest', 'isBestSeller', 'isDeal', 'isActive',
     ]
 
     allowed.forEach((field) => {

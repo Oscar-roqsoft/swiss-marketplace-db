@@ -1,4 +1,6 @@
+
 // app/v1/routes/payment.js
+
 const express = require('express')
 const router = express.Router()
 
@@ -13,15 +15,18 @@ const {
 
 const { verifyToken } = require('../../../middlewares/authentication')
 
-// ─── Public webhook routes (no auth) ────────────────────
-// Raw body is preserved by the global body-parser config (see below)
+// Public webhooks (provider signature verification is required)
 router.post('/webhooks/paystack', paystackWebhook)
 router.post('/webhooks/flutterwave', flutterwaveWebhook)
 router.post('/webhooks/opay', opayWebhook)
 
-// ─── Authenticated ──────────────────────────────────────
+// Authenticated routes
 router.post('/initialize', verifyToken, initializePayment)
-router.get('/verify', verifyToken, verifyPayment)
+
+// Public verification using payment reference
+router.get('/verify', verifyPayment)
+
+// Authenticated payment history/details
 router.get('/:reference', verifyToken, getPaymentByReference)
 
 module.exports = router

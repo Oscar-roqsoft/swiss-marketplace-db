@@ -221,9 +221,13 @@ const verifyPayment = async (req, res) => {
         `Verification failed: ${providerError.message}`
       )
     }
-  } catch (error) {
+  }catch (error) {
     console.error('Verify payment error:', error)
-    return sendUnauthenticatedErrorResponse(res, error.message)
+  
+    return sendInternalServerErrorResponse(
+        res,
+        'An unexpected error occurred while verifying payment'
+      )
   }
 }
 
